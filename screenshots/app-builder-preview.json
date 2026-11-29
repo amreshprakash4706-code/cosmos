@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Cosmos",
+      "hasCanvas": true,
+      "bodyTextLen": 283,
+      "bodyTextHash": "d53ae77c2b0bea5d0cb963348ea651ef6015d136b292c9e884350dbb6366dc20",
+      "bodyTextPrefix": "Sun Jupiter Uranus Neptune Pluto Haumea 67P/Churyumov–Gerasimenk",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Cosmos",
+      "hasCanvas": true,
+      "bodyTextLen": 180,
+      "bodyTextHash": "9476ebf1cd0f1d65dc17a3401b34ecf93dfa5c506eb76779d8377298cea08078",
+      "bodyTextPrefix": "Solar system view COSMOS Search the solar system Setting the clo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

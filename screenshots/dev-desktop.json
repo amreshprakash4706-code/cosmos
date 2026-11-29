@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Cosmos",
+      "hasCanvas": true,
+      "bodyTextLen": 307,
+      "bodyTextHash": "551c0430f22f219267c101d4fb13c09f6ac74d08f239cf3270ffa32937369b81",
+      "bodyTextPrefix": "Solar system view COSMOS Search the solar system Setting the clo",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/dev-desktop.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Cosmos",
+      "hasCanvas": true,
+      "bodyTextLen": 426,
+      "bodyTextHash": "8265f5ee132a35d425f78d9d15b49d6546a1b75a0eeb880c2eb9531f14287342",
+      "bodyTextPrefix": "Sun Mars Saturn Uranus Pluto Haumea Eris Halley's Comet Hale–Bop",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/dev-desktop-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/dev-desktop.json"
+}
