@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #07080c;
+  --color-glass: #12141ce0;
+  --color-line: #ffffff1f;
+  --color-ivory: #ece8e1;
+  --color-mist: #9c978e;
+  --color-solar: #e4a853;
+  --color-solar-dim: #a97830;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --radius-panel: 1rem;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-ivory);
+  }
+
+  body {
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-solar);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .cosmos-root {
+    position: relative;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background: var(--color-void);
+    color: var(--color-ivory);
+  }
+
+  .cosmos-canvas,
+  .cosmos-labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cosmos-canvas {
+    display: block;
+    touch-action: none;
+  }
+
+  .cosmos-labels {
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .cosmos-label {
+    pointer-events: auto;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-1000px, -1000px);
+    margin: 0;
+    padding: 0.15rem 0.4rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.85);
+    white-space: nowrap;
+  }
+
+  .glass {
+    background: color-mix(in srgb, var(--color-glass) 88%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  .hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .hud button,
+  .hud input,
+  .hud select,
+  .hud a,
+  .hud .panel,
+  .hud .menu {
+    pointer-events: auto;
+  }
+
+  .topbar,
+  .timebar {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .topbar {
+    top: 0.75rem;
+  }
+
+  .timebar {
+    bottom: 0.75rem;
+    padding: 0.45rem 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-right: 0.35rem;
+  }
+
+  .brand-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .brand h1 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 560;
+    letter-spacing: 0.08em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search input,
+  .field input,
+  .field select,
+  .menu select,
+  .timebar input {
+    width: 100%;
+    background: transparent;
+    color: var(--color-ivory);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    font: inherit;
+    font-size: 0.875rem;
+  }
+
+  .timebar input {
+    width: auto;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+    min-height: 2.25rem;
+  }
+
+  .time-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .results {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    right: 0;
+    max-height: min(62dvh, 28rem);
+    overflow: auto;
+    padding: 0.35rem;
+  }
+
+  .results button {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    min-height: 2.75rem;
+  }
+
+  .results button[aria-selected="true"],
+  .results button:hover {
+    background: color-mix(in srgb, white 8%, transparent);
+  }
+
+  .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-ivory);
+    flex: none;
+  }
+
+  .icon-btn:hover,
+  .chip:hover {
+    background: color-mix(in srgb, white 8%, transparent);
+  }
+
+  .chip {
+    border: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-ivory);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    min-height: 2.25rem;
+    font-size: 0.78rem;
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-solar);
+    color: var(--color-solar);
+  }
+
+  .minimap {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 8.75rem;
+    width: 9.5rem;
+    height: 9.5rem;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  .minimap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .info-panel {
+    position: absolute;
+    top: 4.75rem;
+    right: 0.75rem;
+    bottom: 8.6rem;
+    width: min(24rem, calc(100vw - 1.5rem));
+    overflow: auto;
+    padding: 0.9rem 0.95rem 1.1rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    margin: 0.6rem 0 0.8rem;
+  }
+
+  .tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--color-mist);
+    font-size: 0.75rem;
+    padding: 0.4rem 0.45rem;
+    min-height: 2.25rem;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .tabs button[aria-selected="true"] {
+    color: var(--color-ivory);
+    border-bottom-color: var(--color-solar);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem 0.75rem;
+  }
+
+  .stat dt {
+    color: var(--color-mist);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .stat dd {
+    margin: 0.1rem 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu {
+    position: absolute;
+    top: 4.6rem;
+    right: 0.75rem;
+    width: min(22rem, calc(100vw - 1.5rem));
+    max-height: min(70dvh, 36rem);
+    overflow: auto;
+    padding: 0.85rem;
+    z-index: 4;
+  }
+
+  .intro,
+  .fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: radial-gradient(ellipse at center, transparent 0%, rgb(7 8 12 / 0.55) 55%, rgb(7 8 12 / 0.82) 100%);
+    pointer-events: none;
+  }
+
+  .intro button,
+  .fallback button {
+    pointer-events: auto;
+  }
+
+  .intro h1,
+  .fallback h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    margin: 0.2rem 0;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    color: var(--color-solar);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    margin: 0;
+  }
+
+  .sub {
+    max-width: 28rem;
+    color: var(--color-mist);
+    margin: 0.4rem 0 1rem;
+  }
+
+  .tour-card {
+    position: absolute;
+    left: 50%;
+    bottom: 9.2rem;
+    transform: translateX(-50%);
+    width: min(36rem, calc(100% - 2rem));
+    padding: 0.8rem 1rem;
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  .bar {
+    height: 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, white 8%, transparent);
+    overflow: hidden;
+  }
+
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--color-solar);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 760px) {
+    .topbar {
+      flex-wrap: wrap;
+      row-gap: 0.35rem;
+      column-gap: 0.2rem;
+    }
+
+    .search {
+      flex: 1 0 100%;
+      order: 2;
+    }
+
+    .icon-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .timebar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      bottom: 0.4rem;
+      padding: 0.35rem 0.45rem;
+      scrollbar-width: none;
+    }
+
+    .timebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .time-readout,
+    .time-readout span {
+      white-space: nowrap;
+    }
+
+    .time-tools {
+      flex-wrap: nowrap;
+    }
+
+    .info-panel {
+      top: auto;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 4.6rem;
+      width: auto;
+      max-height: 46dvh;
+    }
+
+    .menu {
+      top: 6.4rem;
+      left: 0.5rem;
+      right: 0.5rem;
+      width: auto;
+    }
+
+    .minimap {
+      display: none;
+    }
+
+    .brand h1 {
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+    }
+
+    .tour-card {
+      bottom: 4.8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro {
+      transition: none;
+    }
+  }
+}
